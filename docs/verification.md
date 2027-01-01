@@ -68,9 +68,15 @@ RESULT: PASS (no original secret value found)
 
 同时对 Debug APK 做了原始密钥的字节搜索，未发现这些长密钥值；非空字段的最终保证仍以“BuildConfig 全为空字符串”的检查为准（APK 内的字符串可能被压缩，单纯字节搜索不是密码学保证）。
 
+### 5. 后续复核与依赖补齐
+
+- 2027-01-01 再次用仓库的全新克隆做 Android 验证：只补了本机 `local.properties` 的 SDK 路径，`testDebugUnitTest` 与 `assembleDebug` 仍成功（44 秒，40 个任务，4 个测试全部通过），确认安卓源码没有依赖未提交文件。
+- 复核发现最终固件入口调用了 `ConnectToHotspot`，原仓库只引用了工程外的 `easy_wifi`。现已在 `firmware/src/` 补入 `wifi_connector.c/.h`，并在 `firmware/BUILD.gn` 中直接编译；内容与最终课程归档中的版本一致，来源见 `NOTICE`。
+- 课程归档 `app.zip` 中有一份 2026-11-09 编译的 `OHOS_Image.bin`，包含最终的四类命令；但它嵌入旧 Wi-Fi、设备 ID 和 MQTT 密码，因此没有纳入仓库。该镜像不是当前仓库重新编译的产物。
+
 ## 尚未验证的内容
 
-- **固件编译**：本机没有完整的 OpenHarmony Hi3861 源码树、交叉工具链和 `hb` 构建环境，`firmware/BUILD.gn` 没有经过实际编译。
+- **固件编译**：本机没有完整的 OpenHarmony Hi3861 源码树、交叉工具链和 `hb` 构建环境，`firmware/BUILD.gn` 没有经过实际编译。补入 `wifi_connector.c/.h` 后仍需在真实的 Hi3861 构建环境中验证是否存在重复符号或其他配置问题。
 - **固件烧录与硬件行为**：没有连接 Hi3861 开发板、RGB LED、光敏传感器，因此 PWM 调光、ADC 阈值、倒计时和断线重连都未在整理后的版本上复测。
 - **真实云端命令链路**：没有使用真实华为云 IoTDA 实例、AK/SK 和设备三元组，App 的 `CreateCommand` 请求、设备在线状态、命令响应均未在本机验证。
 - **TLS、弱网和长报文**：当前代码本身未实现，因此未测试。

@@ -1,0 +1,14 @@
+Third-party notices
+===================
+
+firmware/src/wifi_connector.c
+firmware/src/wifi_connector.h
+
+These two files come from the course-provided OpenHarmony Wi-Fi IoT
+`easy_wifi` sample. The sample application's `bundle.json` declares the
+Apache License 2.0. The source was taken from the latest course snapshot
+(2026-11-23), where the files are named `wifi_connecter.*`, and renamed to
+`wifi_connector.*` to match the include used by `smart_light_entry.c`.
+The file contents are otherwise unchanged.
+
+License text: https://www.apache.org/licenses/LICENSE-2.0

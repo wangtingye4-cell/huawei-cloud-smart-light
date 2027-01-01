@@ -36,6 +36,8 @@ RGB 三路占空比限制在 1–99，避免部分 PWM 驱动在 0% 或 100% 时
 
    `smart_light_config.h` 已写入 `.gitignore`。不要把它、真实密码或 `device_secret` 提交到仓库。
 
+> 仓库不提供预编译 `OHOS_Image.bin`。当前固件在编译期把 Wi-Fi 与 MQTT 凭据写入镜像，公开二进制会同时泄露这些配置；请按本节填入自己的参数后重新编译。
+
 ## 接入 OpenHarmony 工程
 
 当前目录只包含应用侧源码，不是完整的 OpenHarmony 源码树。将它放入你使用的 Hi3861 工程：
@@ -46,7 +48,12 @@ applications/sample/wifi-iot/app/
     ├── BUILD.gn
     ├── include/
     └── src/
+        ├── smart_light_entry.c
+        ├── wifi_connector.c
+        └── wifi_connector.h
 ```
+
+`wifi_connector.c/h` 是最终固件调用的 Wi-Fi 连接辅助代码，已随本模块提供，不再依赖工程外的 `easy_wifi/src` 目录。其来源说明见仓库根目录的 `NOTICE`。
 
 把模块加入上层 `applications/sample/wifi-iot/app/BUILD.gn` 的依赖中：
 
@@ -59,13 +66,16 @@ group("app") {
 }
 ```
 
+**如果原课程的上层 `BUILD.gn` 里还保留着 `easy_wifi/src:easy_wifi`，请把它去掉**，否则会和本模块里的 `wifi_connector.c` 重复定义 `ConnectToHotspot`，链接时报错。
+
 然后在 OpenHarmony 根目录执行课程环境常用的 `hb build -f`（或你在用的构建脚本）。不同课程镜像的构建入口可能不同，以实际环境为准。
 
-> 本仓库是在原课程工程上整理而来。`BUILD.gn` 的模块路径和依赖沿用原工程，没有在本机交叉编译，也没有在开发板上重新烧录验证；详见根目录 README 的“验证情况”。
+> 本仓库是在原课程工程上整理而来。`BUILD.gn` 的模块路径和 SDK 依赖沿用原工程，没有在本机交叉编译，也没有在开发板上重新烧录验证；详见根目录 README 的“验证情况”。
 
 ## 代码入口
 
 - `src/smart_light_entry.c`：唯一的业务入口，`SYS_RUN(mqttDemoEntry)` 创建 `mqttDemoTask`；
+- `src/wifi_connector.c/.h`：课程 `easy_wifi` 示例中的 `ConnectToHotspot` 实现，负责 Wi-Fi 连接和 DHCP；
 - `mqttDemoTask`：Wi-Fi 连接、TCP 建连、MQTT CONNECT / SUBSCRIBE、收包、PING、重连；
 - `ParseCommand`：从命令 JSON 中提取字段；
 - `UpdateLightHardware`：统一更新三路 PWM。

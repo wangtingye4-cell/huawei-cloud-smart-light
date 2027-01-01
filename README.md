@@ -49,7 +49,9 @@ flowchart LR
 ├── firmware/                    # Hi3861 应用侧源码
 │   ├── BUILD.gn
 │   ├── include/                 # 配置模板（真实配置被忽略）
-│   └── src/smart_light_entry.c  # MQTT + PWM + ADC + 定时逻辑
+│   └── src/
+│       ├── smart_light_entry.c  # MQTT + PWM + ADC + 定时逻辑
+│       └── wifi_connector.c/.h  # 课程 easy_wifi 的 Wi-Fi 连接辅助
 ├── docs/
 │   ├── architecture.md          # 模块划分与关键流程
 │   ├── device-protocol.md       # 云端命令与主题约定
@@ -133,7 +135,7 @@ cp firmware/include/smart_light_config.example.h firmware/include/smart_light_co
 
 ## 许可证
 
-本项目采用 [MIT 许可证](LICENSE)。
+本项目采用 [MIT 许可证](LICENSE)。`firmware/src/wifi_connector.c/.h` 来自课程提供的 OpenHarmony `easy_wifi` 示例，原始工程声明为 Apache License 2.0，来源与名称变更见 [NOTICE](NOTICE)。
 
 ## 文档
 
