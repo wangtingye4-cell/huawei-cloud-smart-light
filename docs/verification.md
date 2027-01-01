@@ -88,4 +88,4 @@ RESULT: PASS (no original secret value found)
 3. 启动任意 API 24+ 模拟器或真机，安装 APK 并打开应用；
 4. 若要验证完整链路，需要同时在 IoTDA 创建 `environment` 服务与四条命令、注册设备并烧录配置好的固件。
 
-验证记录中的截图是整理后 APK 的真实运行画面，不是设计稿。
+验证记录中的截图是整理后 APK 的真实运行画面，不是设计稿。README 和架构文档中的 `banner.png`、`architecture.png` 是为展示和说明制作的示意图，不属于运行验证证据；真正用于验证的是 `app-home.png` 和 `config-error.png`。
