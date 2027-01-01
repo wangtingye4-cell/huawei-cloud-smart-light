@@ -74,6 +74,18 @@ RESULT: PASS (no original secret value found)
 - 复核发现最终固件入口调用了 `ConnectToHotspot`，原仓库只引用了工程外的 `easy_wifi`。现已在 `firmware/src/` 补入 `wifi_connector.c/.h`，并在 `firmware/BUILD.gn` 中直接编译；内容与最终课程归档中的版本一致，来源见 `NOTICE`。
 - 课程归档 `app.zip` 中有一份 2026-11-09 编译的 `OHOS_Image.bin`，包含最终的四类命令；但它嵌入旧 Wi-Fi、设备 ID 和 MQTT 密码，因此没有纳入仓库。该镜像不是当前仓库重新编译的产物。
 
+### 6. GitHub Actions Android CI
+
+`.github/workflows/android-ci.yml` 会在 `android/` 或工作流文件变化时运行：
+
+- 运行器：`ubuntu-latest`
+- 环境：Temurin JDK 25，使用运行器自带 sdkmanager 安装 `platforms;android-37.0` 和 `build-tools;36.0.0`
+- 步骤：`testDebugUnitTest`、`assembleDebug`，并发上传 `app-debug.apk` 作为 Actions artifact
+- 结果：workflow run `53113140107` 成功（[查看运行](https://github.com/wangtingye4-cell/huawei-cloud-smart-light/actions/runs/53113140107)）
+- 说明：CI 只覆盖 Android 端，不覆盖固件交叉编译、烧录和真实云端联调
+
+第一次运行失败的原因是 `android-actions/setup-android@v3` 试图安装已经下线的 `tools` 包；改用运行器自带的 `sdkmanager` 后通过。该记录只说明 CI 环境搭建经验，不代表固件链路已经验证。
+
 ## 尚未验证的内容
 
 - **固件编译**：本机没有完整的 OpenHarmony Hi3861 源码树、交叉工具链和 `hb` 构建环境，`firmware/BUILD.gn` 没有经过实际编译。补入 `wifi_connector.c/.h` 后仍需在真实的 Hi3861 构建环境中验证是否存在重复符号或其他配置问题。

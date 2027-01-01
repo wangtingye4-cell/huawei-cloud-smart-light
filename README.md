@@ -11,6 +11,7 @@
   <img alt="Huawei Cloud IoTDA" src="https://img.shields.io/badge/Huawei%20Cloud-IoTDA-C7000A?style=flat-square" />
   <img alt="MQTT 3.1.1" src="https://img.shields.io/badge/MQTT-3.1.1-660066?style=flat-square" />
   <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-green?style=flat-square" />
+  <a href="https://github.com/wangtingye4-cell/huawei-cloud-smart-light/actions/workflows/android-ci.yml"><img alt="Android CI" src="https://github.com/wangtingye4-cell/huawei-cloud-smart-light/actions/workflows/android-ci.yml/badge.svg?branch=main" /></a>
 </p>
 
 > Android App × 华为云 IoTDA × OpenHarmony Hi3861  
@@ -93,6 +94,7 @@ cp firmware/include/smart_light_config.example.h firmware/include/smart_light_co
 | 检查项 | 当前状态 |
 | --- | --- |
 | Android Debug 构建 | 通过；AGP 9.5.0、Gradle 9.6.0、JDK 25，40 个任务 |
+| GitHub Actions Android CI | 通过；自动执行单元测试、Debug 构建并上传 APK 产物 |
 | 命令参数单元测试 | 4 / 4 通过，位于 `android/app/src/test` |
 | Android 模拟器运行 | 通过；README 截图为真实模拟器画面，缺配置提示也有截图记录 |
 | 固件交叉编译 / 烧录 | 未在本机验证；需要完整 Hi3861 OpenHarmony 工程和工具链 |
