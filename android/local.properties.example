@@ -1,0 +1,11 @@
+# Copy this file to local.properties in this directory (android/).
+# local.properties is ignored by Git; never commit real credentials.
+
+# sdk.dir=C\:\\Users\\your-name\\AppData\\Local\\Android\\Sdk
+
+HUAWEI_IOTDA_ENDPOINT=https://your-instance-id.st1.iotda-app.cn-north-4.myhuaweicloud.com
+HUAWEI_IOTDA_PROJECT_ID=your-project-id
+HUAWEI_IOTDA_REGION=cn-north-4
+HUAWEI_IOTDA_DEVICE_ID=your-device-id
+HUAWEI_IOTDA_AK=your-iam-access-key
+HUAWEI_IOTDA_SK=your-iam-secret-key

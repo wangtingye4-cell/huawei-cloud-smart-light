@@ -1,0 +1,14 @@
+static_library("smart_light") {
+    sources = [
+        "src/smart_light_entry.c",
+    ]
+    include_dirs = [
+        "include",
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//base/iothardware/peripheral/interfaces/inner_api",
+        "//applications/sample/wifi-iot/app/easy_wifi/src",
+        "//foundation/communication/wifi_lite/interfaces/wifiservice",
+        "//device/soc/hisilicon/hi3861v100/sdk_liteos/third_party/lwip_sack/include",
+    ]
+}

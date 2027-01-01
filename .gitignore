@@ -1,0 +1,38 @@
+# Local environment and credentials
+android/local.properties
+firmware/include/smart_light_config.h
+*.keystore
+*.jks
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# Android build output and IDE files
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+*.apk
+*.aab
+*.iml
+
+# Gradle / firmware build output
+build/
+out/
+*.o
+*.bin
+
+# Local logs and scratch files
+*.log
+*.tmp
+build-android.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
